@@ -14,15 +14,30 @@
       gtag('js', new Date());
       gtag('config', 'AW-18420984078');
       gtag('config', 'AW-472673875');
+      gtag('config', 'AW-18601549032');
     </script>
 
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PB8C27PB"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-    
+    <!-- Event snippet for gads clique em gerar conversion page -->
+    <script>
+      function gtag_report_conversion(url) {
+        var callback = function () {
+          if (typeof(url) != 'undefined') {
+            window.location = url;
+          }
+        };
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', {
+              'send_to': 'AW-18601549032/ufMyCPLXmsQdEOi59KVF',
+              'value': 30.98,
+              'currency': 'BRL',
+              'transaction_id': 'GADS_' + new Date().getTime(),
+              'event_callback': callback
+          });
+        }
+        return false;
+      }
+    </script>
+
     <!-- Script do Heatmap -->
     <script defer src="https://t.contentsquare.net/uxa/b021062b94c51.js"></script>
 
@@ -232,10 +247,12 @@ function dispararConversaoCompra() {
             window.dataLayer.push({ 'event': 'vsl_pitch_reached' });
         }, 10000);
 
-        // Clique no botão CTA -> Dispara evento no GA4 (G-XDK4TSM3JW) e abre o formulário
+        // Clique no botão CTA -> Dispara conversão Google Ads (AW-18601549032) + evento GA4 e abre o formulário
         document.getElementById('btn-cta').addEventListener('click', function() {
             this.classList.add('escondido');
             document.getElementById('checkout-area').classList.remove('escondido');
+
+            gtag_report_conversion();
 
             if (typeof gtag === 'function') {
                 gtag('event', 'clique_garantir_acesso', {
@@ -287,7 +304,9 @@ function dispararConversaoCompra() {
             }
             localStorage.setItem('last_pix_request', agora);
 
-            // Dispara conversão do Google Ads (R$ 30,98) + Evento de clique no GA4
+            // Dispara conversões do Google Ads (AW-18601549032 e AW-472673875) + Evento de clique no GA4
+            gtag_report_conversion();
+
             if (typeof gtag === 'function') {
                 gtag('event', 'conversion', {
                     'send_to': 'AW-472673875/byalCKvg5usBENPcseEB',
