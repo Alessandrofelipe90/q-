@@ -13,7 +13,6 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'AW-18420984078');
-      gtag('config', 'AW-472673875');
       gtag('config', 'AW-18601549032');
       gtag('config', 'AW-18612265823');
     </script>
@@ -317,17 +316,10 @@ function dispararConversaoCompra() {
             }
             localStorage.setItem('last_pix_request', agora);
 
-            // Dispara conversões do Google Ads (AW-18601549032, AW-18612265823 e AW-472673875) + Evento de clique no GA4
+            // Dispara conversões do Google Ads (AW-18601549032 e AW-18612265823) + Evento de clique no GA4
             gtag_report_conversion();
 
             if (typeof gtag === 'function') {
-                gtag('event', 'conversion', {
-                    'send_to': 'AW-472673875/byalCKvg5usBENPcseEB',
-                    'value': 30.98,
-                    'currency': 'BRL',
-                    'transaction_id': 'PIX_' + agora
-                });
-
                 gtag('event', 'clique_gerar_pix', {
                     'send_to': 'G-XDK4TSM3JW',
                     'event_category': 'checkout',
